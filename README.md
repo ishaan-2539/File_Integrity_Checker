@@ -1,62 +1,120 @@
-# 🔐 File Integrity Checker
+# 🔐 File Integrity Monitor (FIM)
 
-A Python-based cybersecurity tool that detects unauthorized file changes using SHA-256 hashing.
+A Python-based cybersecurity tool that detects unauthorized file changes by leveraging cryptographic hashing (SHA-256). Designed to simulate real-world **Host-based Intrusion Detection Systems (HIDS)** used in SOC environments.
 
-## 📌 Features
+---
 
-* Detects **modified**, **deleted**, and **new files**
-* Uses **SHA-256 hashing** for integrity verification
-* Efficient **chunk-based file reading**
-* Recursive directory scanning
-* JSON-based baseline storage
+## 🚀 Overview
+
+This project monitors files within a directory and detects:
+
+* 🛠️ **Modified files** (hash mismatch)
+* ❌ **Deleted files**
+* ➕ **Newly created files**
+
+It works by generating a baseline snapshot of file hashes and comparing it against subsequent scans to identify potential tampering.
+
+---
 
 ## 🧠 How It Works
 
-1. Generates hash values for files in a directory
-2. Stores them as a baseline (`hashes.json`)
-3. On subsequent runs, compares new hashes with stored ones
-4. Flags any changes
+1. Recursively scans directories using `os.walk()`
+2. Computes **SHA-256 hashes** for each file
+3. Stores baseline hashes in a `hashes.json` file
+4. On re-scan:
 
-## ⚙️ Installation
+   * Compares current hashes with baseline
+   * Flags any integrity violations
+
+---
+
+## ⚙️ Features
+
+* 🔍 Recursive directory scanning
+* 🔐 SHA-256 cryptographic hashing
+* 📦 Chunk-based file reading (efficient for large files)
+* 💾 JSON-based baseline storage
+* 🚨 Detection of modified, deleted, and new files
+* 🧩 Modular and extensible design
+
+---
+
+## 🛠️ Tech Stack
+
+* **Python**
+* `hashlib` (hashing)
+* `os` (directory traversal)
+* `json` (data persistence)
+
+---
+
+## ▶️ Installation & Usage
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/file-integrity-checker.git
-cd file-integrity-checker
-pip install -r requirements.txt
-```
-
-## ▶️ Usage
-
-```bash
+git clone https://github.com/ishaan-2539/File_Integrity_Checker.git
+cd File_Integrity_Checker
 python main.py
 ```
+
+---
 
 ## 🧪 Example Output
 
 ```
-[MODIFIED] test/file1.txt
-[DELETED] test/file2.txt
-[NEW FILE] test/file3.txt
+[MODIFIED] /test/config.txt
+[DELETED] /test/logs.txt
+[NEW FILE] /test/script.py
 ```
 
-## 🚀 Future Improvements
+---
 
-* Real-time monitoring using watchdog
-* CLI arguments using argparse
-* Logging system
-* HMAC-based tamper protection
+## 📸 Demo
 
-## 📚 Tech Stack
+*Add a screenshot of your terminal output here*
 
-* Python
-* hashlib
-* os
-* json
+```
+<img width="337" height="144" alt="image" src="https://github.com/user-attachments/assets/8631e8ca-b062-43a3-a308-7bfc57da03db" />
+
+
+```
+
+---
+
+## 🎯 Real-World Relevance
+
+This project replicates core concepts used in:
+
+* Host-based Intrusion Detection Systems (HIDS)
+* File Integrity Monitoring (FIM)
+* Security Operations Center (SOC) workflows
+
+Use cases include:
+
+* Detecting unauthorized system changes
+* Monitoring critical directories (e.g., `/etc`, config files)
+* Supporting compliance requirements (e.g., PCI-DSS)
+
+---
+
+## 🔮 Future Improvements
+
+* ⏱️ Real-time monitoring using `watchdog`
+* 📜 Logging system with timestamps
+* 🖥️ CLI interface using `argparse`
+* 🔐 HMAC-based tamper protection
+
+---
 
 ## 👤 Author
 
-Ishaan Nautiyal
+**Ishaan Nautiyal**
+Aspiring Cybersecurity Analyst
+
+* GitHub: https://github.com/ishaan-2539
+* LinkedIn: https://linkedin.com/in/ishaan-nautiyal
+
+---
 
 ## 📜 License
 
-MIT License
+This project is licensed under the MIT License.
