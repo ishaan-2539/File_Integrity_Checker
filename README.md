@@ -1,3 +1,4 @@
+
 # 🔐 File Integrity Monitor (FIM)
 
 A Python-based cybersecurity tool that detects unauthorized file changes by leveraging cryptographic hashing (SHA-256). Designed to simulate real-world **Host-based Intrusion Detection Systems (HIDS)** used in SOC environments.
@@ -70,13 +71,8 @@ python main.py
 
 ## 📸 Demo
 
-*Add a screenshot of your terminal output here*
+<img width="337" height="144" alt="WhatsApp Image 2026-04-14 at 2 40 14 PM (1)" src="https://github.com/user-attachments/assets/4a5700dd-6f05-47de-93e9-e4cc222eb606" />
 
-```
-<img width="337" height="144" alt="image" src="https://github.com/user-attachments/assets/8631e8ca-b062-43a3-a308-7bfc57da03db" />
-
-
-```
 
 ---
 
