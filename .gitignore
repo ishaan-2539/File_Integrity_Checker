@@ -1,0 +1,17 @@
+# Python
+
+**pycache**/
+*.pyc
+
+# Virtual Environment
+
+venv/
+env/
+
+# OS files
+
+.DS_Store
+
+# Project files
+
+hashes.json
